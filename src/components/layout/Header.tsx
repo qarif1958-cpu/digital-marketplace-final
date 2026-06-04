@@ -12,9 +12,7 @@ interface HeaderProps {
   onMenuOpen: () => void;
 }
 
-export default function Header({
-  onMenuOpen,
-}: HeaderProps) {
+export default function Header({ onMenuOpen }: HeaderProps) {
   const { totalItems } = useCart();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const router = useRouter();
@@ -50,12 +48,12 @@ export default function Header({
             DigitalStore
           </Link>
 
-          {/* Desktop Nav - Agar search khula hai toh isko chhupa do taaki jagah mile */}
+          {/* Desktop Nav - lg se md kar diya taaki tablet aur desktop mode dono par dikhe */}
           {!isSearchOpen && (
-            <nav className="hidden lg:flex gap-8 font-medium text-slate-600 transition-all">
+            <nav className="hidden md:flex gap-4 lg:gap-8 items-center font-medium text-sm lg:text-base text-slate-600 transition-all">
               <Link href="/" className="hover:text-teal-600 transition-colors">Home</Link>
               
-              {/* 🚀 NAYA LINK: ALL PRODUCTS */}
+              {/* All Products Link */}
               <Link href="/products" className="hover:text-teal-600 transition-colors font-bold text-teal-700">All Products</Link>
               
               <Link href="/categories" className="hover:text-teal-600 transition-colors">Categories</Link>
@@ -75,10 +73,10 @@ export default function Header({
                   <input
                     type="text"
                     autoFocus
-                    placeholder="Search templates, apps..."
+                    placeholder="Search templates..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="h-10 border border-teal-600 border-r-0 rounded-l-lg px-4 text-sm outline-none w-64 focus:ring-1 focus:ring-teal-600"
+                    className="h-10 border border-teal-600 border-r-0 rounded-l-lg px-4 text-sm outline-none w-48 lg:w-64 focus:ring-1 focus:ring-teal-600"
                   />
                   <button 
                     type="submit" 
@@ -133,15 +131,15 @@ export default function Header({
               href="https://wa.me/919118797950"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex bg-green-500 hover:bg-green-600 transition-colors text-white px-4 py-2 rounded-lg font-medium"
+              className="hidden lg:inline-flex bg-green-500 hover:bg-green-600 transition-colors text-white px-4 py-2 rounded-lg font-medium"
             >
               WhatsApp
             </a>
 
-            {/* Mobile Menu Button */}
+            {/* Mobile Menu Button - lg:hidden ki jagah md:hidden kar diya */}
             <button
               onClick={onMenuOpen}
-              className="lg:hidden text-slate-600 hover:text-teal-600 transition-colors"
+              className="md:hidden text-slate-600 hover:text-teal-600 transition-colors"
             >
               <Menu size={26} />
             </button>
