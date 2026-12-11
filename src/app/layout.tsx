@@ -2,10 +2,7 @@
 
 import "./globals.css";
 import { useState } from "react";
-
-// 🚀 Apna naya Cart wala jadoo yahan import kiya
 import { CartProvider } from "@/context/CartContext";
-
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import MobileMenu from "@/components/layout/MobileMenu";
@@ -19,14 +16,13 @@ export default function RootLayout({
 
   return (
     <html lang="en">
+      <head>
+        <title>Arif Findesk | Learn • Grow • Succeed</title>
+        <link rel="icon" href="/logo.jpg.jpg" />
+      </head>
       <body>
-        
-        {/* 🚀 CartProvider ki chhatrie poori website par laga di */}
         <CartProvider>
-          
-          <Header
-            onMenuOpen={() => setMenuOpen(true)}
-          />
+          <Header onMenuOpen={() => setMenuOpen(true)} />
 
           <MobileMenu
             open={menuOpen}
@@ -36,9 +32,7 @@ export default function RootLayout({
           {children}
 
           <Footer />
-
         </CartProvider>
-
       </body>
     </html>
   );

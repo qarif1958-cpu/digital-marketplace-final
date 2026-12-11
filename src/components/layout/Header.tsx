@@ -43,19 +43,24 @@ export default function Header({ onMenuOpen }: HeaderProps) {
           {/* Logo */}
           <Link
             href="/"
-            className="font-bold text-2xl text-teal-600 tracking-tight"
+            className="flex items-center gap-2.5 tracking-tight"
           >
-            DigitalStore
+            <img
+              src="/logo.jpg.jpg"
+              alt="Arif Findesk"
+              className="w-10 h-10 rounded-full object-cover border-2 border-green-500 shadow-sm"
+            />
+            <span className="font-bold text-xl sm:text-2xl">
+              <span className="text-slate-900">Arif</span>{" "}
+              <span className="text-green-600">Findesk</span>
+            </span>
           </Link>
 
-          {/* Desktop Nav - lg se md kar diya taaki tablet aur desktop mode dono par dikhe */}
+          {/* Desktop Nav */}
           {!isSearchOpen && (
             <nav className="hidden md:flex gap-4 lg:gap-8 items-center font-medium text-sm lg:text-base text-slate-600 transition-all">
               <Link href="/" className="hover:text-teal-600 transition-colors">Home</Link>
-              
-              {/* All Products Link */}
               <Link href="/products" className="hover:text-teal-600 transition-colors font-bold text-teal-700">All Products</Link>
-              
               <Link href="/categories" className="hover:text-teal-600 transition-colors">Categories</Link>
               <Link href="/services" className="hover:text-teal-600 transition-colors">Custom Services</Link>
               <Link href="/faq" className="hover:text-teal-600 transition-colors">FAQ</Link>
@@ -78,14 +83,14 @@ export default function Header({ onMenuOpen }: HeaderProps) {
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="h-10 border border-teal-600 border-r-0 rounded-l-lg px-4 text-sm outline-none w-48 lg:w-64 focus:ring-1 focus:ring-teal-600"
                   />
-                  <button 
-                    type="submit" 
+                  <button
+                    type="submit"
                     className="h-10 px-3 bg-teal-600 text-white hover:bg-teal-700 transition-colors"
                   >
                     <Search size={18} />
                   </button>
-                  <button 
-                    type="button" 
+                  <button
+                    type="button"
                     onClick={() => setIsSearchOpen(false)}
                     className="h-10 px-3 border border-l-0 border-slate-200 rounded-r-lg text-slate-400 hover:text-red-500 hover:bg-slate-50 transition-colors"
                   >
@@ -93,7 +98,7 @@ export default function Header({ onMenuOpen }: HeaderProps) {
                   </button>
                 </form>
               ) : (
-                <button 
+                <button
                   onClick={() => setIsSearchOpen(true)}
                   className="flex items-center justify-center w-10 h-10 border rounded-lg text-slate-600 hover:border-teal-600 hover:text-teal-600 transition-colors"
                 >
@@ -103,8 +108,8 @@ export default function Header({ onMenuOpen }: HeaderProps) {
             </div>
 
             {/* Account / Login Button */}
-            <Link 
-              href={isLoggedIn ? "/account" : "/login"} 
+            <Link
+              href={isLoggedIn ? "/account" : "/login"}
               className={`hidden md:flex items-center justify-center w-10 h-10 border rounded-lg transition-colors ${
                 isLoggedIn ? "border-teal-600 text-teal-600 bg-teal-50" : "text-slate-600 hover:border-teal-600 hover:text-teal-600"
               }`}
@@ -114,7 +119,7 @@ export default function Header({ onMenuOpen }: HeaderProps) {
             </Link>
 
             {/* Cart Button */}
-            <Link 
+            <Link
               href="/cart"
               className="relative flex items-center justify-center w-10 h-10 border rounded-lg text-slate-600 hover:border-teal-600 hover:text-teal-600 transition-colors"
             >
@@ -136,7 +141,7 @@ export default function Header({ onMenuOpen }: HeaderProps) {
               WhatsApp
             </a>
 
-            {/* Mobile Menu Button - lg:hidden ki jagah md:hidden kar diya */}
+            {/* Mobile Menu Button */}
             <button
               onClick={onMenuOpen}
               className="md:hidden text-slate-600 hover:text-teal-600 transition-colors"
